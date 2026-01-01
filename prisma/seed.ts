@@ -1,6 +1,22 @@
-import { PrismaClient } from "../lib/generated/prisma/client";
+import "dotenv/config";
+process.env.PRISMA_CLIENT_ENGINE_TYPE = process.env.PRISMA_CLIENT_ENGINE_TYPE || "library";
 import bcrypt from "bcrypt";
-const prisma = new PrismaClient({ log: ["error"] });
+
+function rand<T>(arr: T[]) { return arr[Math.floor(Math.random()*arr.length)]; }
+function sample<T>(arr: T[], n: number){ const a=[...arr]; const out: T[]=[]; while(out.length<n && a.length){ const i=Math.floor(Math.random()*a.length); out.push(a.splice(i,1)[0]); } return out; }
+
+const cities = ["New York","San Francisco","Austin","Chicago","Seattle"]; 
+const interestsPool = ["hiking","music","coffee","art","tech","books","gaming","yoga","cooking","travel"];
+
+
+(async () => {
+  const { PrismaClient } = await import("../lib/generated/prisma/client");
+  const prisma = new PrismaClient({ log: ["error"] });
+
+
+(async () => {
+  const { PrismaClient } = await import("../lib/generated/prisma/client");
+  const prisma = new PrismaClient({ log: ["error"] });
 
 const cities = ["New York","San Francisco","Austin","Chicago","Seattle"]; 
 const interestsPool = ["hiking","music","coffee","art","tech","books","gaming","yoga","cooking","travel"];
