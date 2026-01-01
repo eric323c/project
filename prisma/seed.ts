@@ -1,6 +1,6 @@
-import { PrismaClient } from "../lib/generated/prisma/client.ts";
+import { PrismaClient } from "../lib/generated/prisma/client";
 import bcrypt from "bcrypt";
-const prisma = new PrismaClient({});
+const prisma = new PrismaClient({ log: ["error"] });
 
 const cities = ["New York","San Francisco","Austin","Chicago","Seattle"]; 
 const interestsPool = ["hiking","music","coffee","art","tech","books","gaming","yoga","cooking","travel"];
