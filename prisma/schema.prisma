@@ -1,0 +1,95 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  profile      Profile?
+  winksFrom    Wink[]   @relation("winksFrom")
+  winksTo      Wink[]   @relation("winksTo")
+  matchesA     Match[]  @relation("matchesA")
+  matchesB     Match[]  @relation("matchesB")
+  messages     Message[]
+  blocksBy     Block[]  @relation("blocksBy")
+  blocksTo     Block[]  @relation("blocksTo")
+  reportsBy    Report[] @relation("reportsBy")
+  reportsTo    Report[] @relation("reportsTo")
+}
+
+model Profile {
+  userId      String  @id
+  user        User    @relation(fields: [userId], references: [id])
+  displayName String
+  bio         String
+  age         Int
+  city        String
+  pronouns    String?
+  interestsJson String @default("[]")
+  photoUrl    String?
+}
+
+model Wink {
+  id         String   @id @default(cuid())
+  fromUserId String
+  toUserId   String
+  fromUser   User     @relation("winksFrom", fields: [fromUserId], references: [id])
+  toUser     User     @relation("winksTo", fields: [toUserId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@unique([fromUserId, toUserId])
+}
+
+model Match {
+  id       String   @id @default(cuid())
+  userAId  String
+  userBId  String
+  userA    User     @relation("matchesA", fields: [userAId], references: [id])
+  userB    User     @relation("matchesB", fields: [userBId], references: [id])
+  createdAt DateTime @default(now())
+  messages Message[]
+
+  @@index([userAId, userBId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  matchId   String
+  senderId  String
+  body      String
+  createdAt DateTime @default(now())
+  match     Match    @relation(fields: [matchId], references: [id])
+  sender    User     @relation(fields: [senderId], references: [id])
+}
+
+model Block {
+  id         String   @id @default(cuid())
+  blockerId  String
+  blockedId  String
+  blocker    User     @relation("blocksBy", fields: [blockerId], references: [id])
+  blocked    User     @relation("blocksTo", fields: [blockedId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String
+  reportedId String
+  reason     String
+  details    String?
+  reporter   User     @relation("reportsBy", fields: [reporterId], references: [id])
+  reported   User     @relation("reportsTo", fields: [reportedId], references: [id])
+  createdAt  DateTime @default(now())
+}
