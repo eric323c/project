@@ -1,6 +1,6 @@
-import { PrismaClient } from "../lib/generated/prisma";
+import { PrismaClient } from "../lib/generated/prisma/client.ts";
 import bcrypt from "bcrypt";
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({});
 
 const cities = ["New York","San Francisco","Austin","Chicago","Seattle"]; 
 const interestsPool = ["hiking","music","coffee","art","tech","books","gaming","yoga","cooking","travel"];
@@ -21,7 +21,8 @@ async function main(){
   const u1 = await prisma.user.findUniqueOrThrow({ where: { email: "demo1@example.com" } });
   const u2 = await prisma.user.findUniqueOrThrow({ where: { email: "demo2@example.com" } });
   const a = [u1.id, u2.id].sort();
-  const m1 = await prisma.match.upsert({ where: { userAId_userBId: { userAId: a[0], userBId: a[1] } } as any, update: {}, create: { userAId: a[0], userBId: a[1] } });
+  let m1 = await prisma.match.findFirst({ where: { userAId: a[0], userBId: a[1] } });
+  if(!m1) m1 = await prisma.match.create({ data: { userAId: a[0], userBId: a[1] } });
   await prisma.message.createMany({ data: [
     { matchId: m1.id, senderId: u1.id, body: "Hey!" },
     { matchId: m1.id, senderId: u2.id, body: "Hi there" },
@@ -29,7 +30,8 @@ async function main(){
   const u3 = await prisma.user.findUniqueOrThrow({ where: { email: "demo3@example.com" } });
   const u4 = await prisma.user.findUniqueOrThrow({ where: { email: "demo4@example.com" } });
   const b = [u3.id, u4.id].sort();
-  const m2 = await prisma.match.upsert({ where: { userAId_userBId: { userAId: b[0], userBId: b[1] } } as any, update: {}, create: { userAId: b[0], userBId: b[1] } });
+  let m2 = await prisma.match.findFirst({ where: { userAId: b[0], userBId: b[1] } });
+  if(!m2) m2 = await prisma.match.create({ data: { userAId: b[0], userBId: b[1] } });
   await prisma.message.createMany({ data: [
     { matchId: m2.id, senderId: u3.id, body: "Want to grab coffee?" },
     { matchId: m2.id, senderId: u4.id, body: "Sure!" },

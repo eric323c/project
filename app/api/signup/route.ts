@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcrypt";
-import { PrismaClient } from "../../../lib/generated/prisma";
+import { PrismaClient } from "../../../lib/generated/prisma/client";
 
 const prisma = new PrismaClient();
 

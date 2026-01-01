@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+"use client";
+import { SessionProvider } from "next-auth/react";
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";

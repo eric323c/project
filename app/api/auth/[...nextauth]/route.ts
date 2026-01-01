@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import bcrypt from "bcrypt";
-import { PrismaClient } from "../../../../lib/generated/prisma";
+import { PrismaClient } from "../../../../lib/generated/prisma/client";
 
 const prisma = new PrismaClient();
 
